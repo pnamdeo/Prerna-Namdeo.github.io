@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prerna Namdeo — AI & Data Product Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1612;
+    --ink-2: #4a4540;
+    --ink-3: #8a867f;
+    --paper: #faf8f4;
+    --paper-2: #f0ede6;
+    --paper-3: #e6e1d8;
+    --accent: #c4510a;
+    --accent-2: #e8722e;
+    --gold: #b8941a;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--paper-3);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: var(--paper-2);
+    z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-right { position: relative; z-index: 1; padding-left: 4rem; display: flex; flex-direction: column; gap: 2rem; }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--ink-2);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .hero-summary {
+    font-size: 1rem;
+    color: var(--ink-2);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 0.75rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); transform: translateY(-1px); }
+
+  /* METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--paper-3);
+    border: 1px solid var(--paper-3);
+  }
+  .metric-card {
+    background: var(--paper-2);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .metric-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .hero-contact {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .hero-contact a { color: var(--teal); text-decoration: none; }
+  .hero-contact a:hover { text-decoration: underline; }
+  .contact-row { display: flex; align-items: center; gap: 0.5rem; }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  section:nth-child(even) { background: var(--paper-2); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-number {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--paper-3);
+    margin-left: 1rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-grid { display: grid; gap: 3rem; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+  }
+  .exp-meta {}
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .exp-period {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.75rem;
+  }
+  .exp-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .exp-bullets li {
+    font-size: 0.93rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.65em;
+    width: 5px; height: 1px;
+    background: var(--accent);
+  }
+  .exp-bullets strong { color: var(--ink); font-weight: 500; }
+  .exp-divider {
+    height: 1px;
+    background: var(--paper-3);
+    margin-top: 3rem;
+  }
+
+  /* SKILLS */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .skills-group {}
+  .skills-group-title {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border: 1px solid var(--paper-3);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink-2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .achievement-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-3);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .achievement-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .achievement-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .achievement-card:hover::after { transform: scaleX(1); }
+  .achievement-icon {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--paper-3);
+    line-height: 1;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .achievement-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .achievement-desc {
+    font-size: 0.85rem;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+
+  /* PRODUCTS */
+  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .product-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-3);
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .product-card:hover { border-color: var(--accent); }
+  .product-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--accent);
+  }
+  .product-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .product-company { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 1rem; }
+  .product-desc { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; }
+
+  /* CERTS */
+  .certs-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+  .cert-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid var(--paper-3);
+    background: var(--paper);
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: var(--gold); }
+  .cert-icon {
+    width: 40px; height: 40px;
+    background: var(--paper-2);
+    border: 1px solid var(--paper-3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.75rem;
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .cert-name { font-size: 0.8rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
+  .cert-issuer { font-size: 0.72rem; color: var(--ink-3); margin-top: 0.25rem; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink) !important;
+    color: var(--paper);
+    text-align: center;
+  }
+  .contact-section .section-title { color: var(--paper); }
+  .contact-section .section-number { color: var(--accent-2); }
+  .contact-section .section-rule { background: rgba(255,255,255,0.1); }
+  .contact-tagline {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: rgba(250,248,244,0.7);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .contact-details {
+    display: flex; gap: 3rem; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .contact-item {}
+  .contact-item-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.4);
+    margin-bottom: 0.25rem;
+  }
+  .contact-item-value {
+    font-size: 0.95rem;
+    color: rgba(250,248,244,0.85);
+  }
+  .contact-item-value a { color: var(--accent-2); text-decoration: none; }
+  .contact-item-value a:hover { text-decoration: underline; }
+  .contact-badges {
+    display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-badge {
+    font-size: 0.75rem;
+    padding: 5px 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    border-radius: 2px;
+  }
+
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-name { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-title { animation: fadeUp 0.6s ease 0.3s both; }
+  .hero-summary { animation: fadeUp 0.6s ease 0.4s both; }
+  .hero-cta { animation: fadeUp 0.6s ease 0.5s both; }
+  .hero-right { animation: fadeUp 0.6s ease 0.4s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 100px 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-left { padding-right: 0; }
+    .hero-right { padding-left: 0; }
+    section { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .skills-layout { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .certs-list { grid-template-columns: repeat(3, 1fr); }
+    .contact-details { flex-direction: column; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .certs-list { grid-template-columns: repeat(2, 1fr); }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Prerna Namdeo</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AI &amp; Data Product Leader</p>
+    <h1 class="hero-name">Prerna<br><em>Namdeo</em></h1>
+    <p class="hero-title">18 Years Building Enterprise Products</p>
+    <p class="hero-summary">B2B enterprise product leader specializing in AI, observability, and telecom platforms. I turn complex ML and GenAI capabilities into revenue-driving products with measurable business outcomes — from $3M+ ROI to MWC Barcelona launches.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-number">18</div>
+        <div class="metric-label">Years Enterprise PM</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">$3M+</div>
+        <div class="metric-label">Annual ROI Delivered</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">200K+</div>
+        <div class="metric-label">Eng. Hours Saved/Yr</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">30%</div>
+        <div class="metric-label">MTTR/MTTD Reduction</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">85%</div>
+        <div class="metric-label">ML Prediction Accuracy</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">10+</div>
+        <div class="metric-label">Tier-1 Telecom Clients</div>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <div class="contact-row"><span class="dot"></span> Bangalore, India &nbsp;·&nbsp; Open to Relocation</div>
+      <div class="contact-row"><span class="dot"></span> <a href="mailto:namdeoprerna@gmail.com">namdeoprerna@gmail.com</a></div>
+      <div class="contact-row"><span class="dot"></span> +91 90366 60555</div>
+      <div class="contact-row"><span class="dot"></span> US B1/B2 Visa valid till Sep 2028</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Dell Technologies</div>
+        <div class="exp-period">Jan 2023 – Present</div>
+        <span class="exp-badge">Current</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Technical Product Manager — AI & Observability</div>
+        <ul class="exp-bullets">
+          <li><strong>Revenue &amp; Business Impact:</strong> Championed AI-first product strategy for DTIAS, directly contributing to new logo acquisition and expansion revenue from Tier-1 global telcos.</li>
+          <li><strong>ROI Delivery:</strong> Integrated ML models into low-latency telemetry pipelines, enabling $2M+ in operational cost savings through automated anomaly detection and RCA workflows.</li>
+          <li><strong>Product-Led Growth:</strong> Launched DTIAS AI capabilities at MWC Barcelona 2024, generating qualified pipeline and executive engagement with 10+ global telecom prospects.</li>
+          <li><strong>Platform Monetization:</strong> Designed Unified Telemetry Data Model (metrics, logs, traces, topology) as the ML & RAG foundation — enabling cross-sell within existing accounts.</li>
+          <li><strong>AI Assistant Launch:</strong> Co-created AI Observability Bot (LLM + RAG) reducing L1 incident resolution time, boosting CSAT and supporting upsell narratives.</li>
+          <li><strong>ARR Contribution:</strong> Drove 25% improvement in delivery velocity through roadmap governance, accelerating time-to-revenue for AI platform features.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-divider"></div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Nokia Networks</div>
+        <div class="exp-period">Jan 2012 – Jan 2023</div>
+        <span class="exp-badge">11 Years</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Product Owner / Technical Lead — Automation & Testing</div>
+        <ul class="exp-bullets">
+          <li><strong>Cost Savings &amp; ROI:</strong> Founded and scaled Automation CoE delivering 200K+ engineering hours/year and 180K+ productivity hours/year — representing ~$3M+ annual ROI.</li>
+          <li><strong>Revenue-Enabling Delivery:</strong> Led 3G-to-4G transformation programs for US Tier-1 clients, enabling network monetization upgrades supporting carrier revenue expansion.</li>
+          <li><strong>Kaizen Star Award:</strong> Recognized for automation initiatives with 18K+ hours annual savings and direct P&L impact for telecom delivery accounts.</li>
+          <li><strong>Backlog &amp; Delivery:</strong> Owned end-to-end backlog, sprint planning, and release readiness across globally distributed teams of 20+ engineers.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-divider"></div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Alcatel-Lucent</div>
+        <div class="exp-period">Jul 2007 – Dec 2011</div>
+        <span class="exp-badge">4.5 Years</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Senior Engineer — Testing</div>
+        <ul class="exp-bullets">
+          <li>UI & EMS testing, regression automation (QTP), supporting multi-million dollar telecom product delivery cycles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <div class="skills-layout">
+    <div class="skills-group">
+      <div class="skills-group-title">Product Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Product Strategy &amp; Vision</span>
+        <span class="skill-tag">Revenue &amp; ROI Ownership</span>
+        <span class="skill-tag">B2B SaaS Platforms</span>
+        <span class="skill-tag">Customer Discovery</span>
+        <span class="skill-tag">Roadmapping &amp; PRDs</span>
+        <span class="skill-tag">KPI &amp; Metrics Tracking</span>
+        <span class="skill-tag">GTM Collaboration</span>
+        <span class="skill-tag">Market Analysis</span>
+        <span class="skill-tag">Stakeholder Management</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-title">Tech &amp; AI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">LLMs</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">AIOps</span>
+        <span class="skill-tag">OpenTelemetry</span>
+        <span class="skill-tag">ML Pipelines</span>
+        <span class="skill-tag">MLOps</span>
+        <span class="skill-tag">GCP</span>
+        <span class="skill-tag">OpenShift</span>
+        <span class="skill-tag">OpenStack</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">Jenkins</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-group-title">Telecom &amp; Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">3G / 4G / 5G</span>
+        <span class="skill-tag">ORAN</span>
+        <span class="skill-tag">JIRA</span>
+        <span class="skill-tag">Confluence</span>
+        <span class="skill-tag">Aha!</span>
+        <span class="skill-tag">SAFe / Agile</span>
+        <span class="skill-tag">Design Thinking</span>
+        <span class="skill-tag">Cross-Functional Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Key Achievements</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-icon">MWC</div>
+      <div class="achievement-title">MWC Barcelona 2024</div>
+      <div class="achievement-desc">Led DTIAS product launch generating top-of-funnel revenue pipeline with enterprise telecom buyers globally.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">$3M</div>
+      <div class="achievement-title">$3M+ ROI Delivered</div>
+      <div class="achievement-desc">Automation CoE at Nokia achieved measurable cost avoidance recognized at executive level.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">2×</div>
+      <div class="achievement-title">Employee of the Quarter</div>
+      <div class="achievement-desc">Awarded twice for impact-driven product delivery with quantified business outcomes.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">85%</div>
+      <div class="achievement-title">AI Prediction Accuracy</div>
+      <div class="achievement-desc">AI-driven anomaly detection platform with direct impact on customer SLA compliance and renewal rates.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">30%</div>
+      <div class="achievement-title">MTTR/MTTD Reduction</div>
+      <div class="achievement-desc">Observability platform improvements reducing incident costs and improving customer NPS.</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">★</div>
+      <div class="achievement-title">Kaizen Star Award</div>
+      <div class="achievement-desc">Recognized for automation delivering 18K+ annual hours saved with direct P&L impact.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Notable Products</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-tag">AI Platform</span>
+      <div class="product-name">DTIAS — AI Observability Platform</div>
+      <div class="product-company">Dell Technologies</div>
+      <div class="product-desc">End-to-end PM ownership of a multi-tenant, AI-driven telecom infrastructure observability platform serving Tier-1 global carriers. Defined the unified telemetry data model ingesting millions of signals/second across metrics, logs, traces, and topology for ML-driven RCA. Adopted by 10+ global telcos; demonstrated at MWC Barcelona 2024.</div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag">GenAI / LLM</span>
+      <div class="product-name">AI Observability Assistant Bot</div>
+      <div class="product-company">Dell Technologies</div>
+      <div class="product-desc">Co-created AI assistant using LLM + RAG to surface root-cause insights for network engineers, reducing mean-time-to-diagnose. Directly contributed to L1 ticket deflection, reducing support costs and improving customer SLA outcomes and CSAT.</div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag">Automation CoE</span>
+      <div class="product-name">Enterprise Automation Centre of Excellence</div>
+      <div class="product-company">Nokia Networks</div>
+      <div class="product-desc">Founded and scaled enterprise-wide RPA and test automation CoE covering 20+ teams — delivering 200K+ hours of annual savings. Built frameworks in Java, Selenium, UiPath, and Automation Anywhere supporting 3G/4G transformation programs for US Tier-1 carriers.</div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag">Network Platform</span>
+      <div class="product-name">3G/4G Transformation Programs</div>
+      <div class="product-company">Nokia Networks</div>
+      <div class="product-desc">Led network transformation and monetization upgrade programs for US Tier-1 carriers — enabling carrier revenue expansion and delivering measurable ROI across globally distributed engineering teams of 20+ members.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Certifications &amp; Education</h2>
+    <span class="section-rule"></span>
+  </div>
+
+  <div class="certs-list">
+    <div class="cert-item">
+      <div class="cert-icon">AI</div>
+      <div class="cert-name">AI Product Management</div>
+      <div class="cert-issuer">Duke University</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">SF</div>
+      <div class="cert-name">SAFe 5 Practitioner</div>
+      <div class="cert-issuer">Scaled Agile</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">AG</div>
+      <div class="cert-name">Agile Scrum Certified</div>
+      <div class="cert-issuer">Agile Alliance</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">DO</div>
+      <div class="cert-name">DevOps Certified Practitioner</div>
+      <div class="cert-issuer">DevOps Institute</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">AZ</div>
+      <div class="cert-name">Azure Fundamentals AZ-900</div>
+      <div class="cert-issuer">Microsoft</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2.5rem; padding: 2rem; border: 1px solid var(--paper-3); background: var(--paper);">
+    <div style="display: flex; align-items: center; gap: 3rem;">
+      <div>
+        <div style="font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.35rem;">Degree</div>
+        <div style="font-family: var(--serif); font-size: 1.1rem; color: var(--ink);">B.E. Computer Science</div>
+        <div style="font-size: 0.85rem; color: var(--ink-3);">Engineering College Kota, Rajasthan</div>
+      </div>
+      <div style="width: 1px; height: 50px; background: var(--paper-3);"></div>
+      <div>
+        <div style="font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.35rem;">Languages</div>
+        <div style="font-size: 0.9rem; color: var(--ink-2);">English &nbsp;·&nbsp; Hindi</div>
+      </div>
+      <div style="width: 1px; height: 50px; background: var(--paper-3);"></div>
+      <div>
+        <div style="font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.35rem;">Visa</div>
+        <div style="font-size: 0.9rem; color: var(--ink-2);">US B1/B2 valid till Sep 2028</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header" style="justify-content: center;">
+    <span class="section-number">06</span>
+    <h2 class="section-title">Let's Connect</h2>
+    <span class="section-rule" style="max-width: 120px;"></span>
+  </div>
+
+  <p class="contact-tagline">Open to senior PM roles in AI, Data &amp; Enterprise SaaS</p>
+
+  <div class="contact-details">
+    <div class="contact-item">
+      <div class="contact-item-label">Email</div>
+      <div class="contact-item-value"><a href="mailto:namdeoprerna@gmail.com">namdeoprerna@gmail.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Phone</div>
+      <div class="contact-item-value">+91 90366 60555</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">Location</div>
+      <div class="contact-item-value">Bangalore, India</div>
+    </div>
+  </div>
+
+  <div class="contact-badges">
+    <span class="contact-badge">Open to Relocation</span>
+    <span class="contact-badge">US B1/B2 till Sep 2028</span>
+    <span class="contact-badge">18 Yrs Enterprise PM</span>
+    <span class="contact-badge">AI &amp; Telecom Expert</span>
+  </div>
+
+  <a href="mailto:namdeoprerna@gmail.com" class="btn-primary" style="font-size: 0.9rem; padding: 1rem 3rem;">Send a Message</a>
+</section>
+
+<footer>
+  <p>© 2025 Prerna Namdeo — AI &amp; Data Product Leader</p>
+  <p>Bangalore, India &nbsp;·&nbsp; namdeoprerna@gmail.com</p>
+</footer>
+
+</body>
+</html>
